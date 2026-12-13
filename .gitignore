@@ -1,0 +1,27 @@
+# 编译产物
+dist/
+*.exe
+*.pdb
+
+# Visual Studio / 用户文件
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# 构建中间产物
+obj/
+bin/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 临时文件
+*.tmp
+*.log
+
+# 发布包
+release/
+*.zip
