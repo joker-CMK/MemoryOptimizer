@@ -65,8 +65,8 @@ namespace MemoryOptimizer
         };
 
         // ---------------- 控件 ----------------
-        private Panel pnlTop, pnlBottom;
-        private Label lblTitle, lblMem, lblSub, lblSel;
+        private Panel pnlTop, pnlBottom, pnlWarn;
+        private Label lblTitle, lblMem, lblSub, lblSel, lblWarn;
         private ProgressBar pbMem;
         private Button btnRefresh, btnKill, btnAll, btnNone;
         private CheckBox chkProtected, chkSmall;
@@ -91,11 +91,13 @@ namespace MemoryOptimizer
             try { Icon = SystemIcons.Application; } catch { }
 
             BuildTop();
+            BuildWarn();
             BuildGrid();
             BuildBottom();
 
             Controls.Add(grid);
             Controls.Add(pnlBottom);
+            Controls.Add(pnlWarn);
             Controls.Add(pnlTop);
 
             Shown += delegate { RefreshAll(); };
@@ -159,6 +161,25 @@ namespace MemoryOptimizer
                 pbMem.Width = Math.Max(200, pnlTop.Width - 20 - 200);
                 lblSub.Left = pbMem.Right + 14;
             };
+        }
+
+        // ================= 受限环境警告条 =================
+        private void BuildWarn()
+        {
+            pnlWarn = new Panel();
+            pnlWarn.Dock = DockStyle.Top;
+            pnlWarn.Height = 40;
+            pnlWarn.BackColor = Color.FromArgb(255, 243, 214);
+            pnlWarn.Visible = false;
+
+            lblWarn = new Label();
+            lblWarn.Dock = DockStyle.Fill;
+            lblWarn.TextAlign = ContentAlignment.MiddleLeft;
+            lblWarn.Padding = new Padding(16, 0, 12, 0);
+            lblWarn.ForeColor = Color.FromArgb(138, 88, 0);
+            lblWarn.Font = new Font("Microsoft YaHei UI", 9F);
+            lblWarn.Text = "";
+            pnlWarn.Controls.Add(lblWarn);
         }
 
         // ================= 中间：进程列表 =================
@@ -351,6 +372,26 @@ namespace MemoryOptimizer
             Process[] all;
             try { all = Process.GetProcesses(); }
             catch { return; }
+
+            // ---- 受限环境检测 ----
+            // 正常的 Windows 有数百个进程。若这里只能看到极少数，
+            // 说明本程序被安全软件（零信任 / 特权管控）放进了受限的进程视图，
+            // 此时用户看到的列表是不完整的，必须明确告知。
+            try
+            {
+                if (all.Length < 60)
+                {
+                    pnlWarn.Visible = true;
+                    lblWarn.Text = "⚠ 当前仅能访问 " + all.Length + " 个进程（正常应有数百个）。"
+                                 + "本程序可能被安全软件隔离 —— 请右键『以管理员身份运行』，"
+                                 + "或将其加入安全软件的信任名单。";
+                }
+                else
+                {
+                    pnlWarn.Visible = false;
+                }
+            }
+            catch { }
 
             foreach (var p in all)
             {
