@@ -1,7 +1,14 @@
 # 内存优化助手 · MemoryOptimizer
 
+[![Build](https://github.com/joker-CMK/MemoryOptimizer/actions/workflows/build.yml/badge.svg)](https://github.com/joker-CMK/MemoryOptimizer/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4)](https://dotnet.microsoft.com/download/dotnet-framework)
+[![Windows](https://img.shields.io/badge/Windows-7%20SP1%2B-0078D6)](https://github.com/joker-CMK/MemoryOptimizer/releases)
+
 > 一个 **27 KB** 单文件、免安装、不联网的 Windows 内存清理小工具。
 > 列出当前不属于系统的程序，**你自己勾选要关的**，实时显示能释放多少内存。
+
+**📖 [English Documentation](README_EN.md)**
 
 [功能特性](#功能特性) · [界面说明](#界面说明) · [安全设计](#安全设计) · [系统要求](#系统要求) · [使用方法](#使用方法) · [从源码编译](#从源码编译) · [常见问题](#常见问题)
 
@@ -40,23 +47,7 @@ Windows 内存不够时，系统会把数据往硬盘上的页面文件（pagefi
 
 ## 界面说明
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  内存优化助手                                 [ 刷新 ]   │
-│  物理内存 15.8 GB   已用 13.8 GB (87%)   可用 2.1 GB     │
-│  ████████████████████████████████░░░░  状态：偏紧张·管理员│
-├──────────────────────────────────────────────────────────┤
-│  已选 2 项 · 预计释放 1,240 MB   [全选][取消] □系统 □小进程│
-├────┬────────────┬──────┬─────────┬────────┬──────────────┤
-│ ☑  │ 进程名      │ 实例 │ 内存 MB │ 类别   │ 说明          │
-├────┼────────────┼──────┼─────────┼────────┼──────────────┤
-│ ☑  │ WeChatAppEx │  7   │  700    │ 微信   │ 建议托盘退出   │
-│ ☑  │ SLDWORKS    │  1   │  753    │ CAD/工程│ ⚠ 会丢模型！   │
-│ ☐  │ ollama      │  2   │   60    │ 本地AI │ 不用时可关     │
-│ ☐  │ explorer    │  1   │  354    │ 其他   │ 🔒 已锁定      │
-└────┴────────────┴──────┴─────────┴────────┴──────────────┘
-                                          [ 结束选中进程 ]
-```
+![界面截图](docs/screenshot.png)
 
 - 灰色带 🔒 的行是受保护的系统进程，**勾不上**
 - 双击任意一行可以快速勾选 / 取消
